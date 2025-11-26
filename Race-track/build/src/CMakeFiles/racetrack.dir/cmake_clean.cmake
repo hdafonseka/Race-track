@@ -1,0 +1,41 @@
+file(REMOVE_RECURSE
+  "../bin/racetrack"
+  "../bin/racetrack.pdb"
+  "CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o"
+  "CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o.d"
+  "CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o"
+  "CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/center_area.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/center_area.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/renderer.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/renderer.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/shader.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/shader.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/stadium.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/stadium.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/terrain.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/terrain.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o.d"
+  "CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o"
+  "CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o.d"
+  "CMakeFiles/racetrack.dir/main.cpp.o"
+  "CMakeFiles/racetrack.dir/main.cpp.o.d"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/racetrack.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

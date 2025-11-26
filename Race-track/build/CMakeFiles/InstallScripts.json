@@ -1,0 +1,13 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/cmake_install.cmake",
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/_deps/glfw-build/cmake_install.cmake",
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/_deps/glfw-build/src/cmake_install.cmake",
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/_deps/glfw-build/docs/cmake_install.cmake",
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/_deps/glm-build/cmake_install.cmake",
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/_deps/glm-build/glm/cmake_install.cmake",
+		"/Users/dulajachintha/Desktop/GV/Race-track/build/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
