@@ -4,16 +4,28 @@
 - **C** - Toggle Circle mode
 - **F** - Toggle Free Draw mode
 - **M** - Toggle Move Circle mode
+- **G** - Toggle Prop Move mode (select and move billboards/grandstands/barriers with WASD)
 - **ESC** - Cancel current operation / Exit mode / Exit 3D mode
 
 ## 3D View Mode
-- **V** - Toggle 3D view mode
+- **V** - Toggle 3D view mode (preserves manual prop positions)
+- **Shift+V** - Toggle 3D and force regenerate all props (resets manual movements)
 - **TAB** - Toggle mouse capture (free/capture mouse in 3D mode)
-- **WASD** - Move camera (forward/left/backward/right)
-- **Space** - Move camera up
-- **Shift** - Move camera down
-- **Mouse** - Look around (when mouse is captured)
+- **WASD** - Move camera in 3D mode (forward/left/backward/right)
+- **Space** - Move camera up (3D mode)
+- **Shift** - Move camera down (3D mode)
+- **Mouse** - Look around (when mouse is captured in 3D mode)
 - **ESC** - Exit 3D mode
+
+## 2D Prop Movement (G Mode)
+- **↑** - Move selected prop up (north)
+- **←** - Move selected prop left (west)
+- **↓** - Move selected prop down (south)
+- **→** - Move selected prop right (east)
+- **Left Click** - Select prop (billboard/grandstand/barrier)
+- **Click Empty Space** - Deselect current prop
+
+**Note:** Prop positions persist across 2D ↔ 3D mode switches
 
 ## File Operations
 - **Ctrl+S** - Save track to `track_save.txt`

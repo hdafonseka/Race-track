@@ -47,6 +47,7 @@ public:
     void drawBillboards2D(const WorldLayout& layout);
     void drawGrandstands2D(const WorldLayout& layout);
     void drawBarriers2D(const WorldLayout& layout);
+    void drawSelectedPropHighlight2D(const WorldLayout& layout, const struct SelectedProp& sel);
     
     // 3D rendering methods
     void initialize3D();

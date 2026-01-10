@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/dulajachintha/Desktop/GV/Race-track/src/algorithms/bresenham.cpp" "src/CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o" "gcc" "src/CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o.d"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/algorithms/midpoint_circle.cpp" "src/CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o" "gcc" "src/CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o.d"
+  "/Users/dulajachintha/Desktop/GV/Race-track/src/editor/prop_movement.cpp" "src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o" "gcc" "src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o.d"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/graphics/camera3d.cpp" "src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o" "gcc" "src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o.d"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/graphics/center_area.cpp" "src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o" "gcc" "src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o.d"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/graphics/gate_model.cpp" "src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o" "gcc" "src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o.d"

@@ -14,7 +14,7 @@
 class TrackEditor {
 public:
     struct PreviewCircle { glm::vec2 center; float radius; };
-    enum class Mode { Normal, Circle, FreeDraw, MoveCircle };
+    enum class Mode { Normal, Circle, FreeDraw, MoveCircle, MoveProp };
 
     // Command interface for undo/redo
     struct Command {
@@ -58,9 +58,20 @@ public:
         }
     }
 
+    void toggleMovePropMode() {
+        if (mode_ == Mode::MoveProp) {
+            endMoveProp();
+            mode_ = Mode::Normal;
+        } else {
+            endMoveProp();
+            mode_ = Mode::MoveProp;
+        }
+    }
+
     bool isCircleMode() const { return mode_ == Mode::Circle; }
     bool isFreeDrawMode() const { return mode_ == Mode::FreeDraw; }
     bool isMoveCircleMode() const { return mode_ == Mode::MoveCircle; }
+    bool isMovePropMode() const { return mode_ == Mode::MoveProp; }
     bool hasCircleCenter() const { return circleCenter_.has_value(); }
 
     void startCircle(const glm::vec2& center) {
@@ -147,6 +158,19 @@ public:
             }
         }
         movingCircleIndex_ = -1;
+    }
+
+    // Prop moving API (requires WorldLayout and placement_utils)
+    bool beginMoveProp(const glm::vec2& worldPos, struct WorldLayout& layout, 
+                       struct SelectedProp& selectedProp, 
+                       const std::vector<glm::vec2>& trackCenterline, float roadWidth);
+    
+    void movePropTo(const glm::vec2& worldPos, struct WorldLayout& layout,
+                    const struct SelectedProp& selectedProp,
+                    const std::vector<glm::vec2>& trackCenterline);
+    
+    void endMoveProp() {
+        // Implementation will handle undo command if needed
     }
 
     void undo() {

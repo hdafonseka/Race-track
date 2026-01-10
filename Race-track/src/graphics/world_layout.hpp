@@ -41,3 +41,25 @@ struct WorldLayout {
         rankPolePos = glm::vec3(0.0f);
     }
 };
+
+// Prop selection for 2D move mode
+enum class PropType {
+    None,
+    Billboard,
+    Grandstand,
+    BarrierSegment
+};
+
+struct SelectedProp {
+    PropType type = PropType::None;
+    int index = -1;
+    
+    bool isValid() const { 
+        return type != PropType::None && index >= 0; 
+    }
+    
+    void clear() {
+        type = PropType::None;
+        index = -1;
+    }
+};

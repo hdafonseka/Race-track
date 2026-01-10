@@ -72,6 +72,7 @@ Terrain g_terrain;
 TrackObjects g_trackObjects;
 TrackFence g_fence;
 WorldLayout g_worldLayout;
+SelectedProp g_selectedProp;  // For prop move mode
 
 bool g_is3DMode = false;
 bool g_showUI = false; // UI mode for configuring track objects in 2D
@@ -79,6 +80,7 @@ bool g_mouseCapture = true; // Mouse capture enabled by default in 3D mode
 bool g_firstMouse = true;
 double g_lastMouseX = WINDOW_WIDTH / 2.0;
 double g_lastMouseY = WINDOW_HEIGHT / 2.0;
+glm::vec2 g_lastMouseWorld = glm::vec2(0.0f, 0.0f);  // Last mouse position in world coords for delta
 float g_deltaTime = 0.0f;
 float g_lastFrame = 0.0f;
 
@@ -94,6 +96,10 @@ static glm::vec2 screenToWorld(double x, double y) {
 static bool draggingCircle = false;
 static bool draggingFreeDraw = false;
 static bool draggingMoveCircle = false;
+static bool draggingMoveProp = false;
+
+// Prop movement configuration
+constexpr float PROP_MOVE_STEP = 0.02f;  // Movement step per frame for WASD prop movement
 
 static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
     if (g_is3DMode) return; // Disable 2D mouse interactions in 3D mode
@@ -106,7 +112,21 @@ static void mouseButtonCallback(GLFWwindow* window, int button, int action, int 
     if (action == GLFW_PRESS) {
         double x, y; glfwGetCursorPos(window, &x, &y);
         glm::vec2 world = screenToWorld(x, y);
-        if (g_editor.isFreeDrawMode()) {
+        if (g_editor.isMovePropMode()) {
+            // Try to select a prop
+            if (g_editor.beginMoveProp(world, g_worldLayout, g_selectedProp, 
+                                      g_editor.getControlPoints(), g_editor.getTrackWidth())) {
+                draggingMoveProp = true;
+                std::cout << "[PropMove] Selected " 
+                          << (g_selectedProp.type == PropType::Billboard ? "Billboard" : 
+                              g_selectedProp.type == PropType::Grandstand ? "Grandstand" : "Barrier")
+                          << " #" << g_selectedProp.index << " - Use ARROW KEYS to move" << std::endl;
+            } else {
+                // Clicked on empty space - deselect
+                g_selectedProp.clear();
+                std::cout << "[PropMove] Deselected (clicked empty space)" << std::endl;
+            }
+        } else if (g_editor.isFreeDrawMode()) {
             g_editor.startFreeDrawPath(world);
             draggingFreeDraw = true;
         } else if (g_editor.isCircleMode()) {
@@ -134,10 +154,14 @@ static void mouseButtonCallback(GLFWwindow* window, int button, int action, int 
             g_editor.endMoveCircle();
             draggingMoveCircle = false;
         }
+        if (draggingMoveProp) {
+            g_editor.endMoveProp();
+            draggingMoveProp = false;
+            // Selection remains active for continued WASD movement
+        }
     }
 }
 
-static glm::vec2 g_lastMouseWorld{0.0f};
 static void cursorPosCallback(GLFWwindow* window, double x, double y) {
     if (g_is3DMode && g_mouseCapture) {
         // 3D camera mouse look
@@ -163,7 +187,11 @@ static void cursorPosCallback(GLFWwindow* window, double x, double y) {
     
     // 2D mode mouse handling
     glm::vec2 world = screenToWorld(x, y);
+    
+    // Note: Prop movement is now handled via WASD keys in main loop, not mouse drag
+    
     g_lastMouseWorld = world;
+    
     // Auto-start and continue free draw while button held in FreeDraw mode.
     if (g_editor.isFreeDrawMode()) {
         if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
@@ -219,9 +247,21 @@ static void keyCallback(GLFWwindow* window, int key, int scancode, int action, i
                 g_terrain.buildFromTrack(g_editor.getControlPoints(), 2.0f);
                 
                 // Build world layout (centralized placement for all props)
-                g_trackObjects.populateWorldLayout(g_editor.getControlPoints(), g_worldLayout);
+                // ONLY populate if WorldLayout is empty (first build), otherwise preserve manual edits
+                // Hold SHIFT+V to force regeneration (useful if you want to reset prop positions)
+                bool forceRegenerate = (mods & GLFW_MOD_SHIFT);
+                if (forceRegenerate || (g_worldLayout.billboards.empty() && g_worldLayout.grandstands.empty() && g_worldLayout.barriers.empty())) {
+                    if (forceRegenerate) {
+                        std::cout << "[3D Build] SHIFT+V: Force regenerating WorldLayout (resetting all prop positions)..." << std::endl;
+                    } else {
+                        std::cout << "[3D Build] Generating new WorldLayout from track..." << std::endl;
+                    }
+                    g_trackObjects.populateWorldLayout(g_editor.getControlPoints(), g_worldLayout);
+                } else {
+                    std::cout << "[3D Build] Using existing WorldLayout (preserving manual prop movements)" << std::endl;
+                }
                 
-                // Build track objects from world layout
+                // Build track objects 3D geometry from world layout (always rebuild geometry)
                 g_trackObjects.buildFromWorldLayout(g_worldLayout);
                 
                 // Build fence around terrain perimeter using Bresenham
@@ -399,6 +439,10 @@ static void keyCallback(GLFWwindow* window, int key, int scancode, int action, i
             g_editor.toggleMoveCircleMode();
             std::cout << (g_editor.isMoveCircleMode() ? "Move circle mode ON" : "Move circle mode OFF (Normal drawing)") << std::endl;
         }
+        if (key == GLFW_KEY_G) {
+            g_editor.toggleMovePropMode();
+            std::cout << (g_editor.isMovePropMode() ? "Prop move mode ON (drag billboards/grandstands/barriers)" : "Prop move mode OFF (Normal drawing)") << std::endl;
+        }
         if (key == GLFW_KEY_TAB) {
             if (g_is3DMode) {
                 g_mouseCapture = !g_mouseCapture;
@@ -531,6 +575,61 @@ int main() {
             if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
                 g_camera3d.processKeyboard(CameraMovement::DOWN, deltaTime);
         }
+        
+        // Process arrow key movement for selected props in 2D MoveProp mode
+        if (!g_is3DMode && g_editor.isMovePropMode() && g_selectedProp.isValid()) {
+            glm::vec2 moveDir(0.0f);
+            
+            if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) {
+                moveDir.y += 1.0f;   // up in world coordinates
+            }
+            if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) {
+                moveDir.y -= 1.0f;   // down
+            }
+            if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS) {
+                moveDir.x -= 1.0f;   // left
+            }
+            if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS) {
+                moveDir.x += 1.0f;   // right
+            }
+            
+            if (moveDir.x != 0.0f || moveDir.y != 0.0f) {
+                moveDir = glm::normalize(moveDir);
+                glm::vec2 delta = moveDir * PROP_MOVE_STEP;
+                
+                // Apply movement to the selected prop in WorldLayout
+                if (g_selectedProp.type == PropType::Billboard) {
+                    auto& bb = g_worldLayout.billboards[g_selectedProp.index];
+                    bb.position.x += delta.x;
+                    bb.position.z += delta.y;
+                }
+                else if (g_selectedProp.type == PropType::Grandstand) {
+                    auto& gs = g_worldLayout.grandstands[g_selectedProp.index];
+                    gs.position.x += delta.x;
+                    gs.position.z += delta.y;
+                    
+                    // Recompute facing direction toward track center
+                    if (!g_editor.getControlPoints().empty()) {
+                        glm::vec2 trackCenter2D(0.0f);
+                        for (const auto& pt : g_editor.getControlPoints()) {
+                            trackCenter2D += pt;
+                        }
+                        trackCenter2D /= static_cast<float>(g_editor.getControlPoints().size());
+                        
+                        glm::vec2 pos2D(gs.position.x, gs.position.z);
+                        glm::vec2 dir2D = glm::normalize(trackCenter2D - pos2D);
+                        gs.facingDir = glm::vec3(dir2D.x, 0.0f, dir2D.y);
+                    }
+                }
+                else if (g_selectedProp.type == PropType::BarrierSegment) {
+                    auto& seg = g_worldLayout.barriers[g_selectedProp.index];
+                    seg.start.x += delta.x;
+                    seg.start.z += delta.y;
+                    seg.end.x += delta.x;
+                    seg.end.z += delta.y;
+                }
+            }
+        }
 
         // ALWAYS render to the full framebuffer
         glViewport(0, 0, g_fbWidth, g_fbHeight);
@@ -633,6 +732,7 @@ int main() {
                 }
                 
                 if (needRebuild && !g_editor.getControlPoints().empty()) {
+                    std::cout << "[Apply Changes] Regenerating WorldLayout - manual prop movements will be lost!" << std::endl;
                     g_trackObjects.populateWorldLayout(g_editor.getControlPoints(), g_worldLayout);
                     g_trackObjects.buildFromWorldLayout(g_worldLayout);
                 }
@@ -714,8 +814,9 @@ int main() {
                     glm::vec2 towerPos = centroid + glm::vec2(0.0f, 0.05f);
                     g_renderer.drawCountdownTower2D(towerPos);
                     
-                    // Populate and draw world layout (props)
-                    g_trackObjects.populateWorldLayout(controlPoints, g_worldLayout);
+                    // NOTE: Do NOT call populateWorldLayout here!
+                    // WorldLayout is populated once when building 3D (line ~249) or when applying changes.
+                    // Calling it every frame in 2D overwrites manual prop movements from MoveProp mode.
                     
                     // Draw rank pole
                     glm::vec2 rankPolePos2D(g_worldLayout.rankPolePos.x, g_worldLayout.rankPolePos.z);
@@ -725,6 +826,11 @@ int main() {
                     g_renderer.drawBarriers2D(g_worldLayout);
                     g_renderer.drawGrandstands2D(g_worldLayout);
                     g_renderer.drawBillboards2D(g_worldLayout);
+                    
+                    // Draw selection highlight if in prop move mode
+                    if (g_editor.isMovePropMode()) {
+                        g_renderer.drawSelectedPropHighlight2D(g_worldLayout, g_selectedProp);
+                    }
                 }
             }
             

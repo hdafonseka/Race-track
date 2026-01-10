@@ -329,8 +329,6 @@ void Renderer::drawRankPole2D(const glm::vec2& pos) {
 }
 
 void Renderer::drawBillboards2D(const WorldLayout& layout) {
-    std::cout << "[Billboards2D] Drawing " << layout.billboards.size() << " billboards" << std::endl;
-    
     if (layout.billboards.empty()) return;
     
     std::vector<Vertex> verts;
@@ -424,6 +422,93 @@ void Renderer::drawBarriers2D(const WorldLayout& layout) {
     }
     
     uploadAndDraw(verts, GL_TRIANGLES);
+}
+
+void Renderer::drawSelectedPropHighlight2D(const WorldLayout& layout, const SelectedProp& sel) {
+    if (!sel.isValid()) return;
+    
+    std::vector<Vertex> verts;
+    glm::vec3 highlightColor(1.0f, 1.0f, 0.0f); // Bright yellow
+    
+    if (sel.type == PropType::Billboard && sel.index < static_cast<int>(layout.billboards.size())) {
+        const auto& billboard = layout.billboards[sel.index];
+        glm::vec2 pos(billboard.position.x, billboard.position.z);
+        float radius = 0.015f;
+        
+        // Draw circle outline around billboard
+        int segments = 16;
+        for (int i = 0; i < segments; ++i) {
+            float angle1 = (i / float(segments)) * 2.0f * 3.14159f;
+            float angle2 = ((i + 1) / float(segments)) * 2.0f * 3.14159f;
+            
+            glm::vec2 p1 = pos + glm::vec2(cos(angle1), sin(angle1)) * radius;
+            glm::vec2 p2 = pos + glm::vec2(cos(angle2), sin(angle2)) * radius;
+            
+            verts.push_back({pos, highlightColor});
+            verts.push_back({p1, highlightColor});
+            verts.push_back({p2, highlightColor});
+        }
+    }
+    else if (sel.type == PropType::Grandstand && sel.index < static_cast<int>(layout.grandstands.size())) {
+        const auto& grandstand = layout.grandstands[sel.index];
+        glm::vec2 pos(grandstand.position.x, grandstand.position.z);
+        glm::vec2 facing(grandstand.facingDir.x, grandstand.facingDir.z);
+        glm::vec2 perpendicular(-facing.y, facing.x);
+        
+        float halfWidth = grandstand.width * 0.5f + 0.01f;
+        float depth = grandstand.depth + 0.01f;
+        
+        // Outline rectangle
+        glm::vec2 corners[4] = {
+            pos + perpendicular * halfWidth,
+            pos - perpendicular * halfWidth,
+            (pos - facing * depth) - perpendicular * halfWidth,
+            (pos - facing * depth) + perpendicular * halfWidth
+        };
+        
+        for (int i = 0; i < 4; ++i) {
+            glm::vec2 p1 = corners[i];
+            glm::vec2 p2 = corners[(i + 1) % 4];
+            glm::vec2 direction = glm::normalize(p2 - p1);
+            glm::vec2 perp(-direction.y, direction.x);
+            float thickness = 0.003f;
+            
+            verts.push_back({p1 - perp * thickness, highlightColor});
+            verts.push_back({p1 + perp * thickness, highlightColor});
+            verts.push_back({p2 + perp * thickness, highlightColor});
+            
+            verts.push_back({p1 - perp * thickness, highlightColor});
+            verts.push_back({p2 + perp * thickness, highlightColor});
+            verts.push_back({p2 - perp * thickness, highlightColor});
+        }
+    }
+    else if (sel.type == PropType::BarrierSegment && sel.index < static_cast<int>(layout.barriers.size())) {
+        const auto& barrier = layout.barriers[sel.index];
+        glm::vec2 start(barrier.start.x, barrier.start.z);
+        glm::vec2 end(barrier.end.x, barrier.end.z);
+        
+        // Thicker highlighted line
+        glm::vec2 direction = glm::normalize(end - start);
+        glm::vec2 perpendicular(-direction.y, direction.x);
+        float thickness = 0.012f;
+        
+        glm::vec2 v0 = start - perpendicular * thickness;
+        glm::vec2 v1 = start + perpendicular * thickness;
+        glm::vec2 v2 = end + perpendicular * thickness;
+        glm::vec2 v3 = end - perpendicular * thickness;
+        
+        verts.push_back({v0, highlightColor});
+        verts.push_back({v1, highlightColor});
+        verts.push_back({v2, highlightColor});
+        
+        verts.push_back({v0, highlightColor});
+        verts.push_back({v2, highlightColor});
+        verts.push_back({v3, highlightColor});
+    }
+    
+    if (!verts.empty()) {
+        uploadAndDraw(verts, GL_TRIANGLES);
+    }
 }
 
 void Renderer::drawDebugOverlay(float aspect) {

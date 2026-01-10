@@ -5,6 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o.d"
   "CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o"
   "CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o.d"
+  "CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o"
+  "CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o.d"
   "CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o"
   "CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o.d"
   "CMakeFiles/racetrack.dir/graphics/center_area.cpp.o"

@@ -100,10 +100,24 @@ src/CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.s"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/dulajachintha/Desktop/GV/Race-track/src/algorithms/midpoint_circle.cpp -o CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.s
 
+src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
+src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/editor/prop_movement.cpp
+src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o"
+	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o -MF CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o.d -o CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/editor/prop_movement.cpp
+
+src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/racetrack.dir/editor/prop_movement.cpp.i"
+	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/dulajachintha/Desktop/GV/Race-track/src/editor/prop_movement.cpp > CMakeFiles/racetrack.dir/editor/prop_movement.cpp.i
+
+src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/racetrack.dir/editor/prop_movement.cpp.s"
+	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/dulajachintha/Desktop/GV/Race-track/src/editor/prop_movement.cpp -o CMakeFiles/racetrack.dir/editor/prop_movement.cpp.s
+
 src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/camera3d.cpp
 src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o -MF CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/camera3d.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.i: cmake_force
@@ -117,7 +131,7 @@ src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/center_area.cpp
 src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o -MF CMakeFiles/racetrack.dir/graphics/center_area.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/center_area.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/center_area.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.i: cmake_force
@@ -131,7 +145,7 @@ src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/gate_model.cpp
 src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o -MF CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/gate_model.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.i: cmake_force
@@ -145,7 +159,7 @@ src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/pit_lane.cpp
 src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o -MF CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/pit_lane.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.i: cmake_force
@@ -159,7 +173,7 @@ src/CMakeFiles/racetrack.dir/graphics/pit_lane.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/placement_utils.cpp
 src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o -MF CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/placement_utils.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.i: cmake_force
@@ -173,7 +187,7 @@ src/CMakeFiles/racetrack.dir/graphics/placement_utils.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/rank_pole.cpp
 src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o -MF CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/rank_pole.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.i: cmake_force
@@ -187,7 +201,7 @@ src/CMakeFiles/racetrack.dir/graphics/rank_pole.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/renderer.cpp
 src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.o -MF CMakeFiles/racetrack.dir/graphics/renderer.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/renderer.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/renderer.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.i: cmake_force
@@ -201,7 +215,7 @@ src/CMakeFiles/racetrack.dir/graphics/renderer.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/road_mesh.cpp
 src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o -MF CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/road_mesh.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.i: cmake_force
@@ -215,7 +229,7 @@ src/CMakeFiles/racetrack.dir/graphics/road_mesh.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/shader.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/shader.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/shader.cpp
 src/CMakeFiles/racetrack.dir/graphics/shader.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/shader.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/shader.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/shader.cpp.o -MF CMakeFiles/racetrack.dir/graphics/shader.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/shader.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/shader.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/shader.cpp.i: cmake_force
@@ -229,7 +243,7 @@ src/CMakeFiles/racetrack.dir/graphics/shader.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/stadium.cpp
 src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.o -MF CMakeFiles/racetrack.dir/graphics/stadium.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/stadium.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/stadium.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.i: cmake_force
@@ -243,7 +257,7 @@ src/CMakeFiles/racetrack.dir/graphics/stadium.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/terrain.cpp
 src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.o -MF CMakeFiles/racetrack.dir/graphics/terrain.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/terrain.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/terrain.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.i: cmake_force
@@ -257,7 +271,7 @@ src/CMakeFiles/racetrack.dir/graphics/terrain.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/track_fence.cpp
 src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o -MF CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/track_fence.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/track_fence.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.i: cmake_force
@@ -271,7 +285,7 @@ src/CMakeFiles/racetrack.dir/graphics/track_fence.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/track_objects.cpp
 src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o -MF CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o.d -o CMakeFiles/racetrack.dir/graphics/track_objects.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/graphics/track_objects.cpp
 
 src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.i: cmake_force
@@ -285,7 +299,7 @@ src/CMakeFiles/racetrack.dir/graphics/track_objects.cpp.s: cmake_force
 src/CMakeFiles/racetrack.dir/main.cpp.o: src/CMakeFiles/racetrack.dir/flags.make
 src/CMakeFiles/racetrack.dir/main.cpp.o: /Users/dulajachintha/Desktop/GV/Race-track/src/main.cpp
 src/CMakeFiles/racetrack.dir/main.cpp.o: src/CMakeFiles/racetrack.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object src/CMakeFiles/racetrack.dir/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object src/CMakeFiles/racetrack.dir/main.cpp.o"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && /usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/racetrack.dir/main.cpp.o -MF CMakeFiles/racetrack.dir/main.cpp.o.d -o CMakeFiles/racetrack.dir/main.cpp.o -c /Users/dulajachintha/Desktop/GV/Race-track/src/main.cpp
 
 src/CMakeFiles/racetrack.dir/main.cpp.i: cmake_force
@@ -300,6 +314,7 @@ src/CMakeFiles/racetrack.dir/main.cpp.s: cmake_force
 racetrack_OBJECTS = \
 "CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o" \
 "CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o" \
+"CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o" \
 "CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o" \
 "CMakeFiles/racetrack.dir/graphics/center_area.cpp.o" \
 "CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o" \
@@ -320,6 +335,7 @@ racetrack_EXTERNAL_OBJECTS =
 
 bin/racetrack: src/CMakeFiles/racetrack.dir/algorithms/bresenham.cpp.o
 bin/racetrack: src/CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.o
+bin/racetrack: src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o
 bin/racetrack: src/CMakeFiles/racetrack.dir/graphics/camera3d.cpp.o
 bin/racetrack: src/CMakeFiles/racetrack.dir/graphics/center_area.cpp.o
 bin/racetrack: src/CMakeFiles/racetrack.dir/graphics/gate_model.cpp.o
@@ -343,7 +359,7 @@ bin/racetrack: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Librar
 bin/racetrack: lib/libglfw3.a
 bin/racetrack: lib/libglad.a
 bin/racetrack: src/CMakeFiles/racetrack.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX executable ../bin/racetrack"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/dulajachintha/Desktop/GV/Race-track/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX executable ../bin/racetrack"
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/racetrack.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

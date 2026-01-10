@@ -6,6 +6,7 @@ file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/Users/dulajachintha/Desktop/
 set(OLD_GLOB
   "/Users/dulajachintha/Desktop/GV/Race-track/src/algorithms/bresenham.cpp"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/algorithms/midpoint_circle.cpp"
+  "/Users/dulajachintha/Desktop/GV/Race-track/src/editor/prop_movement.cpp"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/graphics/camera3d.cpp"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/graphics/center_area.cpp"
   "/Users/dulajachintha/Desktop/GV/Race-track/src/graphics/gate_model.cpp"

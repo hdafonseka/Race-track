@@ -224,6 +224,30 @@ algorithms/midpoint_circle.cpp.s:
 	cd /Users/dulajachintha/Desktop/GV/Race-track/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/racetrack.dir/build.make src/CMakeFiles/racetrack.dir/algorithms/midpoint_circle.cpp.s
 .PHONY : algorithms/midpoint_circle.cpp.s
 
+editor/prop_movement.o: editor/prop_movement.cpp.o
+.PHONY : editor/prop_movement.o
+
+# target to build an object file
+editor/prop_movement.cpp.o:
+	cd /Users/dulajachintha/Desktop/GV/Race-track/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/racetrack.dir/build.make src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.o
+.PHONY : editor/prop_movement.cpp.o
+
+editor/prop_movement.i: editor/prop_movement.cpp.i
+.PHONY : editor/prop_movement.i
+
+# target to preprocess a source file
+editor/prop_movement.cpp.i:
+	cd /Users/dulajachintha/Desktop/GV/Race-track/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/racetrack.dir/build.make src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.i
+.PHONY : editor/prop_movement.cpp.i
+
+editor/prop_movement.s: editor/prop_movement.cpp.s
+.PHONY : editor/prop_movement.s
+
+# target to generate assembly for a file
+editor/prop_movement.cpp.s:
+	cd /Users/dulajachintha/Desktop/GV/Race-track/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/racetrack.dir/build.make src/CMakeFiles/racetrack.dir/editor/prop_movement.cpp.s
+.PHONY : editor/prop_movement.cpp.s
+
 graphics/camera3d.o: graphics/camera3d.cpp.o
 .PHONY : graphics/camera3d.o
 
@@ -579,6 +603,9 @@ help:
 	@echo "... algorithms/midpoint_circle.o"
 	@echo "... algorithms/midpoint_circle.i"
 	@echo "... algorithms/midpoint_circle.s"
+	@echo "... editor/prop_movement.o"
+	@echo "... editor/prop_movement.i"
+	@echo "... editor/prop_movement.s"
 	@echo "... graphics/camera3d.o"
 	@echo "... graphics/camera3d.i"
 	@echo "... graphics/camera3d.s"
